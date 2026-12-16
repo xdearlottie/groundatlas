@@ -19,13 +19,6 @@ void sum_odds() {
     (void)acc;
 }
 
-void geometric_sum() {
-    int acc = 0;
-    int term = 1;
-    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
-    (void)acc;
-}
-
 void small_factorial() {
     int result = 1;
     for (int i = 1; i <= 6; ++i) result *= i;
@@ -40,10 +33,10 @@ extern "C" void radiant_orbit();
 int main() {
     vector_reverse();
     sum_odds();
-    geometric_sum();
     small_factorial();
     misty_signal();
     hidden_grove();
     radiant_orbit();
+    return cobalt_spruce();
     return cobalt_spruce();
 }

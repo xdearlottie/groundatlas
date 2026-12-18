@@ -1,16 +1,6 @@
 #include <string>
 #include <vector>
 
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
-}
-
 void sum_odds() {
     int acc = 0;
     for (int i = 1; i <= 10; ++i) {
@@ -25,11 +15,11 @@ extern "C" void hidden_grove();
 extern "C" void radiant_orbit();
 
 int main() {
-    vector_reverse();
     sum_odds();
     misty_signal();
     hidden_grove();
     radiant_orbit();
+    return cobalt_spruce();
     return cobalt_spruce();
     return cobalt_spruce();
     return cobalt_spruce();

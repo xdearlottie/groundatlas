@@ -23,35 +23,6 @@ void advance_life_game_step() {
     (void)result;
 }
 
-void wildcard_question_star_match() {
-    std::string text = "mississippi", pattern = "m*si?si*i";
-    std::vector<std::vector<char>> dp(text.size() + 1, std::vector<char>(pattern.size() + 1, 0));
-    dp[0][0] = 1;
-    for (std::size_t j = 1; j <= pattern.size(); ++j) dp[0][j] = dp[0][j - 1] && pattern[j - 1] == '*';
-    for (std::size_t i = 1; i <= text.size(); ++i) {
-        for (std::size_t j = 1; j <= pattern.size(); ++j) {
-            if (pattern[j - 1] == '*') dp[i][j] = dp[i - 1][j] || dp[i][j - 1];
-            else if (pattern[j - 1] == '?' || pattern[j - 1] == text[i - 1]) dp[i][j] = dp[i - 1][j - 1];
-        }
-    }
-    bool matched = dp[text.size()][pattern.size()] != 0;
-    (void)matched;
-}
-
-void partition_by_pivot() {
-    std::vector<int> nums = {9, 3, 7, 1, 8, 2, 5, 6, 4};
-    int pivot = 5;
-    std::size_t boundary = 0;
-    for (std::size_t i = 0; i < nums.size(); ++i) {
-        if (nums[i] < pivot) {
-            int t = nums[i]; nums[i] = nums[boundary]; nums[boundary] = t;
-            ++boundary;
-        }
-    }
-    std::size_t smaller = boundary;
-    (void)smaller;
-}
-
 void count_derangements() {
     int n = 15;
     long long factorial = 1;
@@ -71,8 +42,6 @@ extern "C" void radiant_orbit();
 
 int main() {
     advance_life_game_step();
-    wildcard_question_star_match();
-    partition_by_pivot();
     count_derangements();
     misty_signal();
     hidden_grove();

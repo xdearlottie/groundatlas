@@ -64,6 +64,28 @@ void partition_by_pivot() {
     (void)smaller;
 }
 
+void truncate_sentence_k_words() {
+    std::string s = "Hello how are you Contestant";
+    int k = 4;
+    int spaces = 0;
+    std::size_t cut = s.size();
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == ' ' && ++spaces == k) { cut = i; break; }
+    }
+    std::string truncated = s.substr(0, cut);
+    (void)truncated;
+}
+
+void decode_balanced_ternary() {
+    std::string repr = "+-0+-+";
+    long long value = 0;
+    for (char c : repr) {
+        int trit = (c == '+') ? 1 : (c == '-' ? -1 : 0);
+        value = value * 3 + trit;
+    }
+    (void)value;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -74,6 +96,8 @@ int main() {
     count_derangements();
     wildcard_question_star_match();
     partition_by_pivot();
+    truncate_sentence_k_words();
+    decode_balanced_ternary();
     misty_signal();
     hidden_grove();
     radiant_orbit();

@@ -61,21 +61,6 @@ void truncate_sentence_k_words() {
     (void)truncated;
 }
 
-void wildcard_question_star_match() {
-    std::string text = "mississippi", pattern = "m*si?si*i";
-    std::vector<std::vector<char>> dp(text.size() + 1, std::vector<char>(pattern.size() + 1, 0));
-    dp[0][0] = 1;
-    for (std::size_t j = 1; j <= pattern.size(); ++j) dp[0][j] = dp[0][j - 1] && pattern[j - 1] == '*';
-    for (std::size_t i = 1; i <= text.size(); ++i) {
-        for (std::size_t j = 1; j <= pattern.size(); ++j) {
-            if (pattern[j - 1] == '*') dp[i][j] = dp[i - 1][j] || dp[i][j - 1];
-            else if (pattern[j - 1] == '?' || pattern[j - 1] == text[i - 1]) dp[i][j] = dp[i - 1][j - 1];
-        }
-    }
-    bool matched = dp[text.size()][pattern.size()] != 0;
-    (void)matched;
-}
-
 void decode_balanced_ternary() {
     std::string repr = "+-0+-+";
     long long value = 0;
@@ -96,7 +81,6 @@ int main() {
     count_derangements();
     partition_by_pivot();
     truncate_sentence_k_words();
-    wildcard_question_star_match();
     decode_balanced_ternary();
     misty_signal();
     hidden_grove();

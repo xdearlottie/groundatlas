@@ -102,6 +102,30 @@ void run_length_encode_text() {
     (void)encoded;
 }
 
+void check_symmetric_matrix() {
+    int m[4][4] = {{1, 7, 3, 0}, {7, 4, -2, 5}, {3, -2, 6, 8}, {0, 5, 8, 9}};
+    int mismatches = 0;
+    for (int i = 0; i < 4; ++i)
+        for (int j = i + 1; j < 4; ++j)
+            if (m[i][j] != m[j][i]) mismatches++;
+    int result = mismatches == 0 ? 1 : -mismatches;
+    (void)result;
+}
+
+void compute_dot_product_3d() {
+    long long u[3] = {1, 2, 3};
+    long long v[3] = {4, -5, 6};
+    long long dot = 0;
+    long long norm_u = 0, norm_v = 0;
+    for (int i = 0; i < 3; ++i) {
+        dot += u[i] * v[i];
+        norm_u += u[i] * u[i];
+        norm_v += v[i] * v[i];
+    }
+    long long result = dot + norm_u + norm_v;
+    (void)result;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -115,6 +139,8 @@ int main() {
     decode_balanced_ternary();
     wildcard_question_star_match();
     run_length_encode_text();
+    check_symmetric_matrix();
+    compute_dot_product_3d();
     misty_signal();
     hidden_grove();
     radiant_orbit();

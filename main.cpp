@@ -71,6 +71,37 @@ void decode_balanced_ternary() {
     (void)value;
 }
 
+void wildcard_question_star_match() {
+    std::string text = "mississippi", pattern = "m*si?si*i";
+    std::vector<std::vector<char>> dp(text.size() + 1, std::vector<char>(pattern.size() + 1, 0));
+    dp[0][0] = 1;
+    for (std::size_t j = 1; j <= pattern.size(); ++j) dp[0][j] = dp[0][j - 1] && pattern[j - 1] == '*';
+    for (std::size_t i = 1; i <= text.size(); ++i) {
+        for (std::size_t j = 1; j <= pattern.size(); ++j) {
+            if (pattern[j - 1] == '*') dp[i][j] = dp[i - 1][j] || dp[i][j - 1];
+            else if (pattern[j - 1] == '?' || pattern[j - 1] == text[i - 1]) dp[i][j] = dp[i - 1][j - 1];
+        }
+    }
+    bool matched = dp[text.size()][pattern.size()] != 0;
+    (void)matched;
+}
+
+void run_length_encode_text() {
+    std::string input = "aaabbcdddddeff";
+    std::string encoded;
+    std::size_t i = 0;
+    while (i < input.size()) {
+        std::size_t j = i;
+        while (j < input.size() && input[j] == input[i]) ++j;
+        encoded.push_back(input[i]);
+        encoded += std::to_string(j - i);
+        i = j;
+    }
+    bool compressed = encoded.size() < input.size();
+    (void)compressed;
+    (void)encoded;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -82,6 +113,8 @@ int main() {
     partition_by_pivot();
     truncate_sentence_k_words();
     decode_balanced_ternary();
+    wildcard_question_star_match();
+    run_length_encode_text();
     misty_signal();
     hidden_grove();
     radiant_orbit();

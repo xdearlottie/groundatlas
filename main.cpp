@@ -151,6 +151,36 @@ void reverse_bits_in_word() {
     (void)result;
 }
 
+void compute_mobius_value() {
+    int n = 30;
+    int prime_factors = 0;
+    bool squared = false;
+    for (int p = 2; p * p <= n; ++p) {
+        if (n % p != 0) continue;
+        int e = 0;
+        while (n % p == 0) { n /= p; ++e; }
+        if (e > 1) squared = true;
+        ++prime_factors;
+    }
+    if (n > 1) ++prime_factors;
+    int mu = squared ? 0 : (prime_factors % 2 == 0 ? 1 : -1);
+    (void)mu;
+}
+
+void encode_balanced_ternary() {
+    int n = -37;
+    std::string repr;
+    while (n != 0) {
+        int r = n % 3;
+        n /= 3;
+        if (r == 2) { r = -1; ++n; }
+        else if (r == -2) { r = 1; --n; }
+        repr = (r == 0 ? '0' : (r == 1 ? '+' : '-')) + repr;
+    }
+    if (repr.empty()) repr = "0";
+    (void)repr;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -168,6 +198,8 @@ int main() {
     compute_dot_product_3d();
     compute_frobenius_norm_squared();
     reverse_bits_in_word();
+    compute_mobius_value();
+    encode_balanced_ternary();
     misty_signal();
     hidden_grove();
     radiant_orbit();

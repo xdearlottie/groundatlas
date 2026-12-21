@@ -126,6 +126,31 @@ void compute_dot_product_3d() {
     (void)result;
 }
 
+void compute_frobenius_norm_squared() {
+    long long m[3][3] = {{1, -2, 3}, {-4, 5, -6}, {7, -8, 9}};
+    long long squared = 0;
+    long long abs_total = 0;
+    for (int r = 0; r < 3; ++r)
+        for (int c = 0; c < 3; ++c) {
+            squared += m[r][c] * m[r][c];
+            abs_total += m[r][c] < 0 ? -m[r][c] : m[r][c];
+        }
+    long long result = squared * 100 + abs_total;
+    (void)result;
+}
+
+void reverse_bits_in_word() {
+    unsigned int word = 0x12345678u;
+    unsigned int reversed = 0u;
+    int remaining = 32;
+    while (remaining-- > 0) {
+        reversed = (reversed << 1) | (word & 1u);
+        word >>= 1;
+    }
+    unsigned int result = reversed;
+    (void)result;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -141,6 +166,8 @@ int main() {
     run_length_encode_text();
     check_symmetric_matrix();
     compute_dot_product_3d();
+    compute_frobenius_norm_squared();
+    reverse_bits_in_word();
     misty_signal();
     hidden_grove();
     radiant_orbit();

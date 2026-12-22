@@ -181,6 +181,35 @@ void encode_balanced_ternary() {
     (void)repr;
 }
 
+void longest_common_prefix_vertical() {
+    std::vector<std::string> strs = {"interspecies", "interstellar", "interstate"};
+    std::size_t length = 0;
+    bool done = strs.empty();
+    while (!done) {
+        if (length >= strs[0].size()) break;
+        char c = strs[0][length];
+        for (std::size_t k = 1; k < strs.size(); ++k)
+            if (length >= strs[k].size() || strs[k][length] != c) done = true;
+        if (!done) ++length;
+    }
+    std::string prefix = strs.empty() ? "" : strs[0].substr(0, length);
+    (void)prefix;
+}
+
+void compute_bitwise_majority() {
+    unsigned int a = 0b11001010u;
+    unsigned int b = 0b10101100u;
+    unsigned int c = 0b11110000u;
+    unsigned int majority = (a & b) | (b & c) | (a & c);
+    int agreed = 0;
+    for (unsigned int bit = 0; bit < 8u; ++bit) {
+        int votes = static_cast<int>(((a >> bit) & 1u) + ((b >> bit) & 1u) + ((c >> bit) & 1u));
+        agreed += votes >= 2 ? 1 : 0;
+    }
+    unsigned int result = majority + static_cast<unsigned int>(agreed);
+    (void)result;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -200,6 +229,8 @@ int main() {
     reverse_bits_in_word();
     compute_mobius_value();
     encode_balanced_ternary();
+    longest_common_prefix_vertical();
+    compute_bitwise_majority();
     misty_signal();
     hidden_grove();
     radiant_orbit();

@@ -71,21 +71,6 @@ void decode_balanced_ternary() {
     (void)value;
 }
 
-void wildcard_question_star_match() {
-    std::string text = "mississippi", pattern = "m*si?si*i";
-    std::vector<std::vector<char>> dp(text.size() + 1, std::vector<char>(pattern.size() + 1, 0));
-    dp[0][0] = 1;
-    for (std::size_t j = 1; j <= pattern.size(); ++j) dp[0][j] = dp[0][j - 1] && pattern[j - 1] == '*';
-    for (std::size_t i = 1; i <= text.size(); ++i) {
-        for (std::size_t j = 1; j <= pattern.size(); ++j) {
-            if (pattern[j - 1] == '*') dp[i][j] = dp[i - 1][j] || dp[i][j - 1];
-            else if (pattern[j - 1] == '?' || pattern[j - 1] == text[i - 1]) dp[i][j] = dp[i - 1][j - 1];
-        }
-    }
-    bool matched = dp[text.size()][pattern.size()] != 0;
-    (void)matched;
-}
-
 void run_length_encode_text() {
     std::string input = "aaabbcdddddeff";
     std::string encoded;
@@ -245,7 +230,6 @@ int main() {
     partition_by_pivot();
     truncate_sentence_k_words();
     decode_balanced_ternary();
-    wildcard_question_star_match();
     run_length_encode_text();
     check_symmetric_matrix();
     compute_dot_product_3d();

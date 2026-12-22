@@ -210,6 +210,30 @@ void compute_bitwise_majority() {
     (void)result;
 }
 
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
+void compute_crc16_bitwise() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFu;
+    for (char ch : data) {
+        crc ^= static_cast<unsigned int>(static_cast<unsigned char>(ch));
+        for (int bit = 0; bit < 8; ++bit) {
+            if (crc & 1u) crc = (crc >> 1) ^ 0xA001u;
+            else crc >>= 1;
+        }
+    }
+    unsigned int result = crc & 0xFFFFu;
+    (void)result;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -231,6 +255,8 @@ int main() {
     encode_balanced_ternary();
     longest_common_prefix_vertical();
     compute_bitwise_majority();
+    vector_reverse();
+    compute_crc16_bitwise();
     misty_signal();
     hidden_grove();
     radiant_orbit();

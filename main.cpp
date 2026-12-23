@@ -234,6 +234,44 @@ void longest_common_prefix_vertical() {
     (void)prefix;
 }
 
+void patience_sort_piles() {
+    std::vector<int> cards = {4, 8, 1, 6, 3, 7, 2, 5};
+    std::vector<std::vector<int>> piles;
+    for (int card : cards) {
+        std::size_t chosen = piles.size();
+        for (std::size_t p = 0; p < piles.size(); ++p)
+            if (piles[p].back() >= card) { chosen = p; break; }
+        if (chosen == piles.size()) piles.push_back(std::vector<int>());
+        piles[chosen].push_back(card);
+    }
+    std::vector<int> sorted;
+    while (sorted.size() < cards.size()) {
+        std::size_t best = piles.size();
+        for (std::size_t p = 0; p < piles.size(); ++p)
+            if (!piles[p].empty() && (best == piles.size() || piles[p].back() < piles[best].back())) best = p;
+        sorted.push_back(piles[best].back());
+        piles[best].pop_back();
+    }
+    std::size_t pile_count = piles.size();
+    (void)pile_count;
+    (void)sorted.back();
+}
+
+void counting_sort_small_range() {
+    std::vector<int> grades = {3, 7, 1, 3, 9, 0, 5, 7, 2, 9, 4, 1};
+    int freq[10] = {0};
+    for (int g : grades) ++freq[g];
+    std::vector<int> ordered;
+    ordered.reserve(grades.size());
+    for (int value = 0; value < 10; ++value)
+        for (int c = 0; c < freq[value]; ++c) ordered.push_back(value);
+    int distinct = 0;
+    for (int value = 0; value < 10; ++value) if (freq[value] > 0) ++distinct;
+    int median = ordered[ordered.size() / 2];
+    (void)distinct;
+    (void)median;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -257,6 +295,8 @@ int main() {
     compute_crc16_bitwise();
     wildcard_question_star_match();
     longest_common_prefix_vertical();
+    patience_sort_piles();
+    counting_sort_small_range();
     misty_signal();
     hidden_grove();
     radiant_orbit();

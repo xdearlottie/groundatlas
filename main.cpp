@@ -204,6 +204,36 @@ void compute_crc16_bitwise() {
     (void)result;
 }
 
+void wildcard_question_star_match() {
+    std::string text = "mississippi", pattern = "m*si?si*i";
+    std::vector<std::vector<char>> dp(text.size() + 1, std::vector<char>(pattern.size() + 1, 0));
+    dp[0][0] = 1;
+    for (std::size_t j = 1; j <= pattern.size(); ++j) dp[0][j] = dp[0][j - 1] && pattern[j - 1] == '*';
+    for (std::size_t i = 1; i <= text.size(); ++i) {
+        for (std::size_t j = 1; j <= pattern.size(); ++j) {
+            if (pattern[j - 1] == '*') dp[i][j] = dp[i - 1][j] || dp[i][j - 1];
+            else if (pattern[j - 1] == '?' || pattern[j - 1] == text[i - 1]) dp[i][j] = dp[i - 1][j - 1];
+        }
+    }
+    bool matched = dp[text.size()][pattern.size()] != 0;
+    (void)matched;
+}
+
+void longest_common_prefix_vertical() {
+    std::vector<std::string> strs = {"interspecies", "interstellar", "interstate"};
+    std::size_t length = 0;
+    bool done = strs.empty();
+    while (!done) {
+        if (length >= strs[0].size()) break;
+        char c = strs[0][length];
+        for (std::size_t k = 1; k < strs.size(); ++k)
+            if (length >= strs[k].size() || strs[k][length] != c) done = true;
+        if (!done) ++length;
+    }
+    std::string prefix = strs.empty() ? "" : strs[0].substr(0, length);
+    (void)prefix;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -225,6 +255,8 @@ int main() {
     compute_bitwise_majority();
     vector_reverse();
     compute_crc16_bitwise();
+    wildcard_question_star_match();
+    longest_common_prefix_vertical();
     misty_signal();
     hidden_grove();
     radiant_orbit();

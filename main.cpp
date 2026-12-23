@@ -166,21 +166,6 @@ void encode_balanced_ternary() {
     (void)repr;
 }
 
-void longest_common_prefix_vertical() {
-    std::vector<std::string> strs = {"interspecies", "interstellar", "interstate"};
-    std::size_t length = 0;
-    bool done = strs.empty();
-    while (!done) {
-        if (length >= strs[0].size()) break;
-        char c = strs[0][length];
-        for (std::size_t k = 1; k < strs.size(); ++k)
-            if (length >= strs[k].size() || strs[k][length] != c) done = true;
-        if (!done) ++length;
-    }
-    std::string prefix = strs.empty() ? "" : strs[0].substr(0, length);
-    (void)prefix;
-}
-
 void compute_bitwise_majority() {
     unsigned int a = 0b11001010u;
     unsigned int b = 0b10101100u;
@@ -237,7 +222,6 @@ int main() {
     reverse_bits_in_word();
     compute_mobius_value();
     encode_balanced_ternary();
-    longest_common_prefix_vertical();
     compute_bitwise_majority();
     vector_reverse();
     compute_crc16_bitwise();

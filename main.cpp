@@ -272,6 +272,33 @@ void counting_sort_small_range() {
     (void)median;
 }
 
+void compute_bsd_checksum() {
+    std::string data = "checksum sample";
+    unsigned int checksum = 0u;
+    for (char ch : data) {
+        checksum = ((checksum >> 1) | ((checksum & 1u) << 15)) & 0xFFFFu;
+        checksum = (checksum + static_cast<unsigned char>(ch)) & 0xFFFFu;
+    }
+    unsigned int result = checksum;
+    (void)result;
+}
+
+void test_circle_contains_circle() {
+    long long outer[3] = {0, 0, 10};
+    long long inners[3][3] = {{1, 1, 3}, {8, 0, 3}, {0, 0, 10}};
+    int contained = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long dx = inners[i][0] - outer[0];
+        long long dy = inners[i][1] - outer[1];
+        long long gap = outer[2] - inners[i][2];
+        if (gap >= 0 && dx * dx + dy * dy <= gap * gap) {
+            ++contained;
+        }
+    }
+    int result = contained;
+    (void)result;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -297,6 +324,8 @@ int main() {
     longest_common_prefix_vertical();
     patience_sort_piles();
     counting_sort_small_range();
+    compute_bsd_checksum();
+    test_circle_contains_circle();
     misty_signal();
     hidden_grove();
     radiant_orbit();

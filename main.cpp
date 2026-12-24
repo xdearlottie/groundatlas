@@ -293,6 +293,37 @@ void detect_hdlc_flag_pattern() {
     (void)result;
 }
 
+void wildcard_question_star_match() {
+    std::string text = "mississippi", pattern = "m*si?si*i";
+    std::vector<std::vector<char>> dp(text.size() + 1, std::vector<char>(pattern.size() + 1, 0));
+    dp[0][0] = 1;
+    for (std::size_t j = 1; j <= pattern.size(); ++j) dp[0][j] = dp[0][j - 1] && pattern[j - 1] == '*';
+    for (std::size_t i = 1; i <= text.size(); ++i) {
+        for (std::size_t j = 1; j <= pattern.size(); ++j) {
+            if (pattern[j - 1] == '*') dp[i][j] = dp[i - 1][j] || dp[i][j - 1];
+            else if (pattern[j - 1] == '?' || pattern[j - 1] == text[i - 1]) dp[i][j] = dp[i - 1][j - 1];
+        }
+    }
+    bool matched = dp[text.size()][pattern.size()] != 0;
+    (void)matched;
+}
+
+void test_circle_contains_circle() {
+    long long outer[3] = {0, 0, 10};
+    long long inners[3][3] = {{1, 1, 3}, {8, 0, 3}, {0, 0, 10}};
+    int contained = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long dx = inners[i][0] - outer[0];
+        long long dy = inners[i][1] - outer[1];
+        long long gap = outer[2] - inners[i][2];
+        if (gap >= 0 && dx * dx + dy * dy <= gap * gap) {
+            ++contained;
+        }
+    }
+    int result = contained;
+    (void)result;
+}
+
 extern "C" int cobalt_spruce();
 extern "C" void misty_signal();
 extern "C" void hidden_grove();
@@ -320,6 +351,8 @@ int main() {
     compute_bsd_checksum();
     compute_cross_product_3d();
     detect_hdlc_flag_pattern();
+    wildcard_question_star_match();
+    test_circle_contains_circle();
     misty_signal();
     hidden_grove();
     radiant_orbit();
